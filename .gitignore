@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+#logging file
+game_state.jsonl
