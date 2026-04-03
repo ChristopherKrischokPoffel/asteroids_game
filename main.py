@@ -35,13 +35,23 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
-        for sprite in asteroids:
-             if sprite.collides_with(player):
+        
+        for sprite_ast in asteroids:
+            for sprite_shot in shots:
+                if sprite_shot.collides_with(sprite_ast):
+                    log_event("asteroid_shot")
+                    sprite_shot.kill()
+                    sprite_ast.split()
+
+        for sprite_ast in asteroids:
+             if sprite_ast.collides_with(player):
                  log_event("player_hit")
                  print("Game over!")
                  sys.exit()
+
         for sprite in drawable:
             sprite.draw(screen)
+
         pygame.display.flip()
         dt = clock.tick(60) /1000
 
