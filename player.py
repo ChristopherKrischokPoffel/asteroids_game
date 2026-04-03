@@ -10,7 +10,7 @@ class Player(CircleShape):
         super().__init__(x ,y ,PLAYER_RADIUS)
         self.rotation = 0
         self.shot_cd = 0
-
+        self.fps = 60
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -58,3 +58,13 @@ class Player(CircleShape):
             self.move(-dt)
         if keys[pygame.K_SPACE]:
             self.shoot()
+        if keys[pygame.K_1]:
+            self.fps = 30
+        if keys[pygame.K_2]:
+            self.fps = 60
+        if keys[pygame.K_3]:
+            self.fps = 120
+        if  keys[pygame.K_4]:
+            self.fps = 165
+        if  keys[pygame.K_5]:
+            self.fps = 9999

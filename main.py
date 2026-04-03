@@ -55,10 +55,10 @@ def main():
 
         for sprite in drawable:
             sprite.draw(screen)
-        score_surf = font.render(f"Score: {player_score}", False, score_color)
+        score_surf = font.render(f"FPS:{int(clock.get_fps())} Score: {player_score}", False, score_color)
         screen.blit(score_surf, (10, 10))
         pygame.display.flip()
-        dt = clock.tick(60) /1000
+        dt = clock.tick(player.fps) /1000
 
 if __name__ == "__main__":
     main()
